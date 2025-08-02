@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Game Zone</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f0f4f7;
+      text-align: center;
+    }
+
+    header {
+      background: brown;
+      color:black;
+      padding: 1em;
+    }
+
+    .game-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1em;
+      background:#f0f4f7;
+      padding: 1em;
+      
+    }
+
+    .game-item {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+      padding: 1em;
+      width: 220px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .game-item:hover {
+      transform: scale(1.05);
+    }
+
+  .game-item img {
+    width: 200px;
+    height: 120px;
+    object-fit: cover
+    border-radius: 4px;
+    margin-bottom: 0.5em;
+  }
+
+
+    .game-zone {
+      padding: 2em;
+    }
+
+    .hidden {
+      display: none;
+    }
+    .login-container {
+      background:brown;
+      padding: 2em;
+      border-radius: 11px;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+      text-align: center;
+
+    }
+
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎮 Mini Game Zone</h1>
+  </header>
+
+  <div class="game-tabs">
+    <div class="game-item" onclick="showGame('ticTacToe')">
+      <img src="tic.jpg" alt="Tic Tac Toe">
+      <button>Tic Tac Toe</button>
+    </div>
+    <div class="game-item" onclick="showGame('bubblePop')">
+      <img src="bubble.jpg" alt="Bubble Pop">
+      <button>Bubble Pop</button>
+    </div>
+    <div class="game-item" onclick="showGame('flashCards')">
+      <img src="flash.jpg" alt="Flash Cards">
+      <button>Flash Cards</button>
+    </div>
+  </div>
+
+  <div class="game-zone">
+    <div id="ticTacToe">Let's play Tic Tac Toe! (login to start playing)</div>
+    <div id="bubblePop" class="hidden">Pop those bubbles! (login to start playing)</div>
+    <div id="flashCards" class="hidden">Flash card magic! (login to start playing)</div>
+  </div>
+  <div class="login-container">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username" /><br />
+    <input type="password" id="password" placeholder="Password" /><br />
+    <button onclick="login()">Log In</button>
+  </div>
+
+  <script>
+    function showGame(gameId) {
+      const games = ['ticTacToe', 'bubblePop', 'flashCards'];
+      games.forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(gameId).classList.remove('hidden');
+    }
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      if (username === "player" && password === "1234") {
+        window.location.href = "gamezone.html"; // replace with your actual game zone filename
+      } else {
+        alert("Invalid credentials. Try 'player' and '1234'.");
+      }
+    }
+
+  </script>
+</body>
+</html>
